@@ -58,7 +58,7 @@ public partial class ReCAPTCHA
     /// <exception cref="Exceptions.Default">Can throw if grecaptcha is not loaded properly.</exception>
     public async Task<string> GetToken() 
     {
-        if (!AppSettings.ReCAPTCHA.On || await HTTP.Sync(() => !CookieStorage.IsCookieAccepted(typeof(Cookies.Security)))) return string.Empty;
+        if (!AppSettings.ReCAPTCHA.On || !CookieStorage.IsCookieAccepted(typeof(Cookies.Security))) return string.Empty;
         try
         {
             if (!Showing) return string.Empty;
