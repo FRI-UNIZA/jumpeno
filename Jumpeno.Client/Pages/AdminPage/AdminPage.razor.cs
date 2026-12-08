@@ -2,7 +2,7 @@ namespace Jumpeno.Client.Pages;
 
 public partial class AdminPage {
     public const string RouteEN = "/en/admin";
-    private const string RouteSK = "/sk/admin";
+    public const string RouteSK = "/sk/admin";
     public static readonly Role[] Roles = [Role.Admin];
 
     // Attributes -------------------------------------------------------------------------------------------------------------------------
