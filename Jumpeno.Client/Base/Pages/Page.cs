@@ -40,7 +40,7 @@ public class Page : ComponentBase, IAsyncDisposable {
         return PageTypes.FirstOrDefault(t => {
             try {
                 foreach (var lang in I18N.Languages) {
-                    string link = t.GetField($"{RoutePrefix}_{lang.ToUpper()}")!.GetValue(null)!.ToString()!;
+                    string link = t.GetField($"{RoutePrefix}{lang.ToUpper()}")!.GetValue(null)!.ToString()!;
                     link = URL.RemoveSegments(link);
                     if (link.Equals(noSegmentPath, StringComparison.CurrentCultureIgnoreCase)) return true;
                 }

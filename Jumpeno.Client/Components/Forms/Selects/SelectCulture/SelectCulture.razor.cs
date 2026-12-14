@@ -26,7 +26,12 @@ public partial class SelectCulture {
     private static async Task OnSelect(SelectEvent<string> ev) {
         await PageLoader.Show(PageLoaderTask.CultureChange);
         await Task.Delay(ChangeDelay);
-        await ChangeCulture(ev);
+        try {
+            await ChangeCulture(ev);
+        } catch {
+            await PageLoader.Hide(PageLoaderTask.CultureChange);
+            throw;
+        }
     }
 
     // Actions ----------------------------------------------------------------------------------------------------------------------------
@@ -46,7 +51,10 @@ public partial class SelectCulture {
     private static async Task ChangeCulture(SelectEvent<string> ev) {
         var value = ev.After.Value!;
 
-        if (I18N.Culture == value) return;
+        if (I18N.Culture == value) {
+            await PageLoader.Hide(PageLoaderTask.CultureChange);
+            return;
+        }
 
         // Access info:
         var path = URL.Path();
@@ -63,7 +71,7 @@ public partial class SelectCulture {
                     return;
                 }
             }
-            var pageURI = URL.Encode(page.GetType().GetField($"ROUTE_{value.ToString().ToUpper()}")!.GetValue(null)!.ToString()!);
+            var pageURI = URL.Encode(page.GetType().GetField($"{Page.RoutePrefix}{value.ToString().ToUpper()}")!.GetValue(null)!.ToString()!);
 
             var currentSegments = $"{path}/".Split('/', StringSplitOptions.RemoveEmptyEntries);
             var newSegments = pageURI.Split('/', StringSplitOptions.RemoveEmptyEntries);

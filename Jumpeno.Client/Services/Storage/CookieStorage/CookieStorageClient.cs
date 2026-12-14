@@ -24,7 +24,7 @@ public class CookieStorageClient : CookieStorage
             cookie.Key.String(),
             URL.EncodeValue(cookie.Value),
             cookie.Expires is not null ? ((DateTimeOffset)cookie.Expires).UtcDateTime.ToString("R") : null,
-            cookie.Domain == Cookie.NormDomain(cookie.Domain),
+            Cookie.NormDomain(cookie.Domain),
             cookie.Path,
             cookie.Secure,
             cookie.SameSite == SameSite.Unspecified ? null : cookie.SameSite.String()
